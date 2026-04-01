@@ -1,6 +1,15 @@
+/**
+ * @fileoverview 源码子目录「setup.ts」；职责请结合文件名与 import 关系阅读。
+ *
+ * 【模块路径】`src/setup.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 /* eslint-disable custom-rules/no-process-exit */
 
-import { feature } from 'bun:bundle'
+import { feature } from '../stubs/bun-bundle.js'
 import chalk from 'chalk'
 import {
   type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,

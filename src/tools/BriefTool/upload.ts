@@ -1,4 +1,13 @@
 /**
+ * @fileoverview LLM 可调用工具：Bash、Edit、Glob 等具体 tool 实现。
+ *
+ * 【模块路径】`src/tools/BriefTool/upload.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Upload BriefTool attachments to private_api so web viewers can preview them.
  *
  * When the repl bridge is active, attachment paths are meaningless to a web
@@ -12,7 +21,7 @@
  * isImage}, so local-terminal and same-machine-desktop render unaffected.
  */
 
-import { feature } from 'bun:bundle'
+import { feature } from '../stubs/bun-bundle.js'
 import axios from 'axios'
 import { randomUUID } from 'crypto'
 import { readFile } from 'fs/promises'

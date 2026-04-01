@@ -1,10 +1,19 @@
 /**
+ * @fileoverview React/Ink 钩子：生命周期与跨组件状态桥接。
+ *
+ * 【模块路径】`src/hooks/useGlobalKeybindings.tsx`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Component that registers global keybinding handlers.
  *
  * Must be rendered inside KeybindingSetup to have access to the keybinding context.
  * This component renders nothing - it just registers the keybinding handlers.
  */
-import { feature } from 'bun:bundle';
+import { feature } from '../stubs/bun-bundle.js';
 import { useCallback } from 'react';
 import instances from '../ink/instances.js';
 import { useKeybinding } from '../keybindings/useKeybinding.js';

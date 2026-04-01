@@ -1,4 +1,13 @@
 /**
+ * @fileoverview 通用工具库：字符串、路径、日志、配置、模型选择等横切函数。
+ *
+ * 【模块路径】`src/utils/queryProfiler.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Query profiling utility for measuring and reporting time spent in the query
  * pipeline from user input to first token arrival. Enable by setting CLAUDE_CODE_PROFILE_QUERY=1
  *

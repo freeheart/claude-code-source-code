@@ -1,4 +1,13 @@
 /**
+ * @fileoverview 桥接 / Remote Control：本地作为被控端与远端协同。
+ *
+ * 【模块路径】`src/bridge/sessionIdCompat.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Session ID tag translation helpers for the CCR v2 compat layer.
  *
  * Lives in its own file (rather than workSecret.ts) so that sessionHandle.ts

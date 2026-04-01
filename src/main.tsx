@@ -1,3 +1,18 @@
+/**
+ * @fileoverview **完整 CLI 主程序**：在 `entrypoints/cli.tsx` 完成快路径分发后，由本文件导出并执行 `main()`，挂载 Commander、注册子命令、拉起 Ink TUI / REPL。
+ *
+ * 【顶层副作用（刻意放在 import 之前）】
+ * - `startupProfiler.profileCheckpoint`：标记重模块加载起点。
+ * - `startMdmRawRead`：并行启动 MDM（`plutil`/`reg`）子进程，与后续 import 重叠。
+ * - `startKeychainPrefetch`：并行预取 macOS 钥匙串（OAuth + 旧版 API Key），避免后续同步读取阻塞启动。
+ *
+ * 【后续职责（概览）】聚合 `tools`、`services`（OAuth、GrowthBook、策略、远程托管设置、MCP）、`commands` 注册、模型/订阅校验、遥测与配置，最终进入交互主循环。
+ *
+ * 【模块路径】`src/main.tsx`
+ *
+ * 【说明】文件体积极大，宜配合 `docs/analysis/` 与 IDE 符号搜索阅读；`feature()` 在非 Bun 构建中可能被常量替换。
+ */
+
 // These side-effects must run before all other imports:
 // 1. profileCheckpoint marks entry before heavy module evaluation begins
 // 2. startMdmRawRead fires MDM subprocesses (plutil/reg query) so they run in
@@ -18,7 +33,7 @@ import { ensureKeychainPrefetchCompleted, startKeychainPrefetch } from './utils/
 
 // eslint-disable-next-line custom-rules/no-top-level-side-effects
 startKeychainPrefetch();
-import { feature } from 'bun:bundle';
+import { feature } from '../stubs/bun-bundle.js';
 import { Command as CommanderCommand, InvalidArgumentError, Option } from '@commander-js/extra-typings';
 import chalk from 'chalk';
 import { readFileSync } from 'fs';
@@ -2487,7 +2502,7 @@ async function run(): Promise<CommanderCommand> {
       }
     }
     logForDiagnosticsNoPII('info', 'started', {
-      version: MACRO.VERSION,
+      version: '2.1.88',
       is_native_binary: isInBundledMode()
     });
     registerCleanup(async () => {
@@ -3220,7 +3235,7 @@ async function run(): Promise<CommanderCommand> {
           sshSession = await createSSHSession({
             host: _pendingSSH.host,
             cwd: _pendingSSH.cwd,
-            localVersion: MACRO.VERSION,
+            localVersion: '2.1.88',
             permissionMode: _pendingSSH.permissionMode,
             dangerouslySkipPermissions: _pendingSSH.dangerouslySkipPermissions,
             extraCliArgs: _pendingSSH.extraCliArgs
@@ -3805,7 +3820,7 @@ async function run(): Promise<CommanderCommand> {
         pendingHookMessages
       }, renderAndRun);
     }
-  }).version(`${MACRO.VERSION} (Claude Code)`, '-v, --version', 'Output the version number');
+  }).version(`${'2.1.88'} (Claude Code)`, '-v, --version', 'Output the version number');
 
   // Worktree flags
   program.option('-w, --worktree [name]', 'Create a new git worktree for this session (optionally specify a name)');

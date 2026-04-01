@@ -1,4 +1,13 @@
 /**
+ * @fileoverview 内存目录/记忆存储布局与访问（memdir 抽象）。
+ *
+ * 【模块路径】`src/memdir/memoryScan.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Memory-directory scanning primitives. Split out of findRelevantMemories.ts
  * so extractMemories can import the scan without pulling in sideQuery and
  * the API-client chain (which closed a cycle through memdir.ts — #25372).

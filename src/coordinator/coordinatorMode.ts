@@ -1,4 +1,13 @@
-import { feature } from 'bun:bundle'
+/**
+ * @fileoverview 协调器：多会话、多任务或并行流的调度与合并。
+ *
+ * 【模块路径】`src/coordinator/coordinatorMode.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+import { feature } from '../stubs/bun-bundle.js'
 import { ASYNC_AGENT_ALLOWED_TOOLS } from '../constants/tools.js'
 import { checkStatsigFeatureGate_CACHED_MAY_BE_STALE } from '../services/analytics/growthbook.js'
 import {

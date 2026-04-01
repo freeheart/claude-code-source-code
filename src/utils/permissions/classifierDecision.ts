@@ -1,4 +1,13 @@
-import { feature } from 'bun:bundle'
+/**
+ * @fileoverview 通用工具库：字符串、路径、日志、配置、模型选择等横切函数。
+ *
+ * 【模块路径】`src/utils/permissions/classifierDecision.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+import { feature } from '../stubs/bun-bundle.js'
 import { ASK_USER_QUESTION_TOOL_NAME } from '../../tools/AskUserQuestionTool/prompt.js'
 import { ENTER_PLAN_MODE_TOOL_NAME } from '../../tools/EnterPlanModeTool/constants.js'
 import { EXIT_PLAN_MODE_TOOL_NAME } from '../../tools/ExitPlanModeTool/constants.js'

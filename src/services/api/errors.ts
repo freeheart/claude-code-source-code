@@ -1,3 +1,12 @@
+/**
+ * @fileoverview 后台服务：OAuth、设置同步、遥测、策略限制等横切能力。
+ *
+ * 【模块路径】`src/services/api/errors.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 import {
   APIConnectionError,
   APIConnectionTimeoutError,
@@ -685,7 +694,7 @@ export function getAssistantMessageFromError(
     }
 
     if (process.env.USER_TYPE === 'ant') {
-      const baseMessage = `API Error: 400 ${error.message}\n\nRun /share and post the JSON file to ${MACRO.FEEDBACK_CHANNEL}.`
+      const baseMessage = `API Error: 400 ${error.message}\n\nRun /share and post the JSON file to ${'https://github.com/anthropics/claude-code/issues'}.`
       const rewindInstruction = getIsNonInteractiveSession()
         ? ''
         : ' Then, use /rewind to recover the conversation.'
@@ -760,8 +769,8 @@ export function getAssistantMessageFromError(
     const orgId = getOauthAccountInfo()?.organizationUuid
     const baseMsg = `[ANT-ONLY] Your org isn't gated into the \`${model}\` model. Either run \`claude\` with \`ANTHROPIC_MODEL=${getDefaultMainLoopModelSetting()}\``
     const msg = orgId
-      ? `${baseMsg} or share your orgId (${orgId}) in ${MACRO.FEEDBACK_CHANNEL} for help getting access.`
-      : `${baseMsg} or reach out in ${MACRO.FEEDBACK_CHANNEL} for help getting access.`
+      ? `${baseMsg} or share your orgId (${orgId}) in ${'https://github.com/anthropics/claude-code/issues'} for help getting access.`
+      : `${baseMsg} or reach out in ${'https://github.com/anthropics/claude-code/issues'} for help getting access.`
 
     return createAssistantAPIErrorMessage({
       content: msg,

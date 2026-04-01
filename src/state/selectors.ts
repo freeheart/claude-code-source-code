@@ -1,4 +1,13 @@
 /**
+ * @fileoverview 全局与会话状态： reducer、store 或等价抽象。
+ *
+ * 【模块路径】`src/state/selectors.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Selectors for deriving computed state from AppState.
  * Keep selectors pure and simple - just data extraction, no side effects.
  */

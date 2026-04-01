@@ -1,4 +1,13 @@
-import { feature } from 'bun:bundle'
+/**
+ * @fileoverview 桥接 / Remote Control：本地作为被控端与远端协同。
+ *
+ * 【模块路径】`src/bridge/bridgeMain.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+import { feature } from '../stubs/bun-bundle.js'
 import { randomUUID } from 'crypto'
 import { hostname, tmpdir } from 'os'
 import { basename, join, resolve } from 'path'
@@ -2346,7 +2355,7 @@ export async function bridgeMain(args: string[]): Promise<void> {
   const api = createBridgeApiClient({
     baseUrl,
     getAccessToken: getBridgeAccessToken,
-    runnerVersion: MACRO.VERSION,
+    runnerVersion: '2.1.88',
     onDebug: logForDebugging,
     onAuth401: handleOAuth401Error,
     getTrustedDeviceToken,
@@ -2896,7 +2905,7 @@ export async function runBridgeHeadless(
   const api = createBridgeApiClient({
     baseUrl,
     getAccessToken: opts.getAccessToken,
-    runnerVersion: MACRO.VERSION,
+    runnerVersion: '2.1.88',
     onDebug: log,
     onAuth401: opts.onAuth401,
     getTrustedDeviceToken,

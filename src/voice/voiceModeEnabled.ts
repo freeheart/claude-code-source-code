@@ -1,4 +1,13 @@
-import { feature } from 'bun:bundle'
+/**
+ * @fileoverview 语音模式开关与相关集成。
+ *
+ * 【模块路径】`src/voice/voiceModeEnabled.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+import { feature } from '../stubs/bun-bundle.js'
 import { getFeatureValue_CACHED_MAY_BE_STALE } from '../services/analytics/growthbook.js'
 import {
   getClaudeAIOAuthTokens,

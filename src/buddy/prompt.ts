@@ -1,4 +1,13 @@
-import { feature } from 'bun:bundle'
+/**
+ * @fileoverview Buddy 相关交互与状态（产品内伙伴式体验）。
+ *
+ * 【模块路径】`src/buddy/prompt.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+import { feature } from '../stubs/bun-bundle.js'
 import type { Message } from '../types/message.js'
 import type { Attachment } from '../utils/attachments.js'
 import { getGlobalConfig } from '../utils/config.js'

@@ -1,4 +1,13 @@
 /**
+ * @fileoverview 通用工具库：字符串、路径、日志、配置、模型选择等横切函数。
+ *
+ * 【模块路径】`src/utils/nativeInstaller/installer.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Native Installer Implementation
  *
  * This module implements the file-based native installer system described in
@@ -515,9 +524,9 @@ async function updateLatest(
         `Native installer: maxVersion ${maxVersion} is set, capping update from ${version} to ${maxVersion}`,
       )
       // If we're already at or above maxVersion, skip the update entirely
-      if (gte(MACRO.VERSION, maxVersion)) {
+      if (gte('2.1.88', maxVersion)) {
         logForDebugging(
-          `Native installer: current version ${MACRO.VERSION} is already at or above maxVersion ${maxVersion}, skipping update`,
+          `Native installer: current version ${'2.1.88'} is already at or above maxVersion ${maxVersion}, skipping update`,
         )
         logEvent('tengu_native_update_skipped_max_version', {
           latency_ms: Date.now() - startTime,
@@ -1677,7 +1686,7 @@ export async function cleanupNpmInstallations(): Promise<{
 
   // Also attempt to remove MACRO.PACKAGE_URL if it's defined and different
   if (MACRO.PACKAGE_URL && MACRO.PACKAGE_URL !== '@anthropic-ai/claude-code') {
-    const macroPackageResult = await attemptNpmUninstall(MACRO.PACKAGE_URL)
+    const macroPackageResult = await attemptNpmUninstall('@anthropic-ai/claude-code')
     if (macroPackageResult.success) {
       removed++
       if (macroPackageResult.warning) {

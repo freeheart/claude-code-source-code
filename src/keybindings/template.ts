@@ -1,4 +1,13 @@
 /**
+ * @fileoverview 快捷键定义与绑定解析。
+ *
+ * 【模块路径】`src/keybindings/template.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Keybindings template generator.
  * Generates a well-documented template file for ~/.claude/keybindings.json
  */

@@ -1,12 +1,17 @@
 #!/usr/bin/env node
 /**
- * stub-modules.mjs — Create stub files for all missing feature-gated modules
+ * @fileoverview 根据 **一次 esbuild 试打包** 的错误输出，自动为「解析不到的模块」在 `build-src/src` 下生成桩文件，并再次尝试打包。
  *
- * Run: node scripts/stub-modules.mjs
- * Then: npx esbuild build-src/entry.ts --bundle --platform=node --packages=external ...
+ * 【典型场景】特性门控（`feature()`）在官方构建中裁掉的模块，在开源树里仍可能被静态 import 引用，需要空实现才能 bundle。
  *
- * Reads esbuild errors, resolves each relative import to its correct absolute
- * path inside build-src/src/, and creates an empty stub.
+ * 【实现要点】用正则抓取 `Could not resolve "…"`，再在 `build-src/src` 内 `grep` 引用方以解析相对路径；支持 `.d.ts`、文本资源、`.ts`/`.tsx` 桩。
+ *
+ * 【平台提示】内含 `grep`、类 Unix 的 `/dev/null` 路径；在 Windows 上可能需 Git Bash / WSL，或自行改写为跨平台实现。
+ *
+ * 【用法】先保证已有 `build-src/entry.ts`，再执行 `node scripts/stub-modules.mjs`
+ *
+ * @license MIT
+ * @copyright 中文注释补充：Jinzhu.Zhang 张金柱（网名：freeheart1977）星光
  */
 
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises'
@@ -16,6 +21,10 @@ import { execSync } from 'node:child_process'
 const ROOT = join(import.meta.dirname, '..')
 const BUILD_SRC = join(ROOT, 'build-src', 'src')
 
+/**
+ * @param {string} p 路径
+ * @returns {Promise<boolean>}
+ */
 async function exists(p) { try { await stat(p); return true } catch { return false } }
 
 // Parse all missing modules from esbuild output

@@ -1,4 +1,13 @@
 /**
+ * @fileoverview 后台服务：OAuth、设置同步、遥测、策略限制等横切能力。
+ *
+ * 【模块路径】`src/services/settingsSync/index.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Settings Sync Service
  *
  * Syncs user settings and memory files across Claude Code environments.
@@ -9,7 +18,7 @@
  * Backend API: anthropic/anthropic#218817
  */
 
-import { feature } from 'bun:bundle'
+import { feature } from '../stubs/bun-bundle.js'
 import axios from 'axios'
 import { mkdir, readFile, stat, writeFile } from 'fs/promises'
 import pickBy from 'lodash-es/pickBy.js'

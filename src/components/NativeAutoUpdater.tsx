@@ -1,3 +1,12 @@
+/**
+ * @fileoverview 终端 UI 组件：基于 Ink/React 的界面片段与控件。
+ *
+ * 【模块路径】`src/components/NativeAutoUpdater.tsx`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 import * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { logEvent } from 'src/services/analytics/index.js';
@@ -89,12 +98,12 @@ export function NativeAutoUpdater({
     try {
       // Check if current version is above the max allowed version
       const maxVersion = await getMaxVersion();
-      if (maxVersion && gt(MACRO.VERSION, maxVersion)) {
+      if (maxVersion && gt('2.1.88', maxVersion)) {
         const msg = await getMaxVersionMessage();
         setMaxVersionIssue(msg ?? 'affects your version');
       }
       const result = await installLatest(channel);
-      const currentVersion = MACRO.VERSION;
+      const currentVersion = '2.1.88';
       const latencyMs = Date.now() - startTime;
 
       // Handle lock contention gracefully - just return without treating as error

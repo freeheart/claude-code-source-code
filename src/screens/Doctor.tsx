@@ -1,3 +1,12 @@
+/**
+ * @fileoverview 全屏/多步流程界面：向导式或大块 UI 流程。
+ *
+ * 【模块路径】`src/screens/Doctor.tsx`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 import { c as _c } from "react/compiler-runtime";
 import figures from 'figures';
 import { join } from 'path';

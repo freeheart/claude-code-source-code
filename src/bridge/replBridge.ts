@@ -1,3 +1,12 @@
+/**
+ * @fileoverview 桥接 / Remote Control：本地作为被控端与远端协同。
+ *
+ * 【模块路径】`src/bridge/replBridge.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 // biome-ignore-all assist/source/organizeImports: ANT-ONLY import markers must not be reordered
 import { randomUUID } from 'crypto'
 import {
@@ -319,7 +328,7 @@ export async function initBridgeCore(
   const rawApi = createBridgeApiClient({
     baseUrl,
     getAccessToken,
-    runnerVersion: MACRO.VERSION,
+    runnerVersion: '2.1.88',
     onDebug: logForDebugging,
     onAuth401,
     getTrustedDeviceToken,

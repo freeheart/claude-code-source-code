@@ -1,11 +1,18 @@
 #!/usr/bin/env node
 /**
- * prepare-src.mjs — Pre-build source transformation
+ * @fileoverview **构建前** 就地改写 `src/`：把 Bun 专有符号换成本仓库可类型检查、可在 Node 侧理解的形态。
  *
- * This script patches the source tree to make it compilable without Bun:
- *   1. Replace `import { feature } from 'bun:bundle'` with our stub
- *   2. Replace `MACRO.X` references with runtime values
- *   3. Create missing type declarations
+ * 【做什么】
+ * - 将 `import { feature } from 'bun:bundle'` 重定向到 `src/stubs/bun-bundle.js`（相对深度按文件深度自动补 `../`）。
+ * - 将 `MACRO.VERSION` 等宏占位符替换为字符串字面量，便于 `tsc --noEmit`。
+ * - 按需生成 `stubs/bun-ffi.ts`、`stubs/global.d.ts` 等声明/桩文件。
+ *
+ * 【注意】本脚本 **直接修改 `src/`**（与 `build.mjs` 先复制到 `build-src` 的策略不同）；运行前请自行版本管理。
+ *
+ * 【用法】`npm run prepare-src` 或 `node scripts/prepare-src.mjs`
+ *
+ * @license MIT
+ * @copyright 中文注释补充：Jinzhu.Zhang 张金柱（网名：freeheart1977）星光
  */
 
 import fs from 'node:fs'
@@ -20,6 +27,12 @@ const VERSION = '2.1.88'
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
+/**
+ * 递归收集目录下的 `.ts` / `.tsx` 源文件。
+ * @param {string} dir 根目录
+ * @param {string} [ext] 兼容参数（实现中同时包含 `.tsx`）
+ * @returns {string[]} 绝对路径列表
+ */
 function walk(dir, ext = '.ts') {
   const results = []
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -33,6 +46,11 @@ function walk(dir, ext = '.ts') {
   return results
 }
 
+/**
+ * 对单个源文件应用 `bun:bundle` 与 `MACRO` 替换；有变更则写回磁盘。
+ * @param {string} filePath 绝对路径
+ * @returns {boolean} 是否写入了变更
+ */
 function patchFile(filePath) {
   let src = fs.readFileSync(filePath, 'utf8')
   let changed = false

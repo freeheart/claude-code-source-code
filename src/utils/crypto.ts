@@ -1,3 +1,12 @@
+/**
+ * @fileoverview 通用工具库：字符串、路径、日志、配置、模型选择等横切函数。
+ *
+ * 【模块路径】`src/utils/crypto.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 // Indirection point for the package.json "browser" field. When bun builds
 // browser-sdk.js with --target browser, this file is swapped for
 // crypto.browser.ts — avoiding a ~500KB crypto-browserify polyfill that Bun

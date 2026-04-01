@@ -1,4 +1,13 @@
 /**
+ * @fileoverview 桥接 / Remote Control：本地作为被控端与远端协同。
+ *
+ * 【模块路径】`src/bridge/pollConfigDefaults.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Bridge poll interval defaults. Extracted from pollConfig.ts so callers
  * that don't need live GrowthBook tuning (daemon via Agent SDK) can avoid
  * the growthbook.ts → config.ts → file.ts → sessionStorage.ts → commands.ts

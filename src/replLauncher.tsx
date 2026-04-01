@@ -1,3 +1,12 @@
+/**
+ * @fileoverview 源码子目录「replLauncher.tsx」；职责请结合文件名与 import 关系阅读。
+ *
+ * 【模块路径】`src/replLauncher.tsx`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 import React from 'react';
 import type { StatsStore } from './context/stats.js';
 import type { Root } from './ink.js';

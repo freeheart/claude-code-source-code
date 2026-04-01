@@ -1,5 +1,14 @@
+/**
+ * @fileoverview CLI 壳层：参数解析、子命令分发、与 TUI 的衔接。
+ *
+ * 【模块路径】`src/cli/print.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 // biome-ignore-all assist/source/organizeImports: ANT-ONLY import markers must not be reordered
-import { feature } from 'bun:bundle'
+import { feature } from '../stubs/bun-bundle.js'
 import { readFile, stat } from 'fs/promises'
 import { dirname } from 'path'
 import {

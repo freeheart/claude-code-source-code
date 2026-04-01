@@ -1,4 +1,13 @@
 /**
+ * @fileoverview LLM 可调用工具：Bash、Edit、Glob 等具体 tool 实现。
+ *
+ * 【模块路径】`src/tools/PowerShellTool/gitSafety.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Git can be weaponized for sandbox escape via two vectors:
  * 1. Bare-repo attack: if cwd contains HEAD + objects/ + refs/ but no valid
  *    .git/HEAD, Git treats cwd as a bare repository and runs hooks from cwd.

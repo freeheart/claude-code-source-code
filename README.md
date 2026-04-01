@@ -12,11 +12,37 @@
 ## Table of Contents
 
 - [Deep Analysis Reports (`docs/`)](#deep-analysis-reports-docs) — Telemetry, codenames, undercover mode, remote control, future roadmap
+- [Chinese engineering notes (`docs/analysis`)](#chinese-engineering-notes-docsanalysis) — Architecture map, annotation strategy, Node build, patches
 - [Missing Modules Notice](#missing-modules-notice-108-modules) — 108 feature-gated modules not in the npm package
 - [Architecture Overview](#architecture-overview) — Entry → Query Engine → Tools/Services/State
 - [Tool System & Permissions](#tool-system-architecture) — 40+ tools, permission flow, sub-agents
 - [The 12 Progressive Harness Mechanisms](#the-12-progressive-harness-mechanisms) — How Claude Code layers production features on the agent loop
 - [Build Notes](#build-notes) — Why this source isn't directly compilable
+- [Ongoing analysis and maintainer notes](#ongoing-analysis-and-maintainer-notes) — Roadmap for docs, diagrams, and build notes
+
+---
+
+## Ongoing analysis and maintainer notes
+
+This repository is maintained as a **living study tree**: when the upstream npm package moves, we refresh analysis text, Mermaid diagrams in `docs/analysis`, Node/esbuild shims, and Chinese file-header comments where practical.
+
+| Track | What gets updated |
+|-------|---------------------|
+| **Version story** | Root README + `package.json` alignment notes when tracing newer drops |
+| **Deep reads** | `docs/zh`, `docs/en`, and cross-links to `src/` |
+| **Visuals** | Flowcharts / sequence diagrams in [docs/analysis](docs/analysis/README.md) (GitHub renders Mermaid) |
+| **Build** | `scripts/build.mjs`, `scripts/bundle-stubs/`, `FOLDER_DESC` in `add-cn-fileoverview.mjs` |
+| **Annotations** | Batch `@fileoverview` plus hand-written notes on `cli.tsx` / `main.tsx` |
+
+```mermaid
+flowchart TB
+  U[Upstream npm release] --> R[Refresh analysis and README claims]
+  R --> M[Add or update Mermaid in docs/analysis]
+  R --> B[Tune Node build path and shims]
+  F[Issues and Discussions] --> R
+```
+
+**Detailed plan (中文, with maintenance loop diagrams):** [docs/analysis/持续分析与维护计划.md](docs/analysis/持续分析与维护计划.md)
 
 ---
 
@@ -50,6 +76,14 @@ docs/
 | 03 | **Undercover Mode** | Anthropic employees auto-enter undercover mode in public repos. Model instructed: *"Do not blow your cover"* — strip all AI attribution, write commits "as a human developer would." **No force-OFF exists.** Raises transparency questions for open-source communities. |
 | 04 | **Remote Control** | Hourly polling of `/api/claude_code/settings`. Dangerous changes show blocking dialog — **reject = app exits**. 6+ killswitches (bypass permissions, fast mode, voice mode, analytics sink). GrowthBook flags can change any user's behavior without consent. |
 | 05 | **Future Roadmap** | **Numbat** codename confirmed. Opus 4.7 / Sonnet 4.8 in development. **KAIROS** = fully autonomous agent mode with `<tick>` heartbeats, push notifications, PR subscriptions. Voice mode (push-to-talk) ready but gated. 17 unreleased tools found. |
+
+---
+
+## Chinese Engineering Notes (`docs/analysis`)
+
+Supplementary material, **primarily in Chinese**: top-level `src/` map, how `@fileoverview` batch headers work, step-by-step **Node + esbuild** build to `dist/cli.js`, local shims vs upstream, and practical (compliance-first) GitHub presentation tips.
+
+**Index:** [docs/analysis/README.md](docs/analysis/README.md) · **Build walkthrough:** [docs/analysis/从源码构建详解.md](docs/analysis/从源码构建详解.md) · **Ongoing plan (中文):** [docs/analysis/持续分析与维护计划.md](docs/analysis/持续分析与维护计划.md)
 
 ---
 

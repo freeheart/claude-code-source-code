@@ -1,4 +1,13 @@
 /**
+ * @fileoverview 跨模块共享的 TypeScript 类型与枚举。
+ *
+ * 【模块路径】`src/types/permissions.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Pure permission type definitions extracted to break import cycles.
  *
  * This file contains only type definitions and constants with no runtime dependencies.
@@ -6,7 +15,7 @@
  * to avoid circular dependencies.
  */
 
-import { feature } from 'bun:bundle'
+import { feature } from '../stubs/bun-bundle.js'
 import type { ContentBlockParam } from '@anthropic-ai/sdk/resources/messages.mjs'
 
 // ============================================================================

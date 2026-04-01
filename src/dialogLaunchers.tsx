@@ -1,4 +1,13 @@
 /**
+ * @fileoverview 源码子目录「dialogLaunchers.tsx」；职责请结合文件名与 import 关系阅读。
+ *
+ * 【模块路径】`src/dialogLaunchers.tsx`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Thin launchers for one-off dialog JSX sites in main.tsx.
  * Each launcher dynamically imports its component and wires the `done` callback
  * identically to the original inline call site. Zero behavior change.

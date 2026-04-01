@@ -1,4 +1,13 @@
 /**
+ * @fileoverview TypeScript 侧“原生”能力占位或与 native 模块的胶水层。
+ *
+ * 【模块路径】`src/native-ts/file-index/index.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Pure-TypeScript port of vendor/file-index-src (Rust NAPI module).
  *
  * The native module wraps nucleo (https://github.com/helix-editor/nucleo) for

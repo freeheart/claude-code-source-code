@@ -1,3 +1,12 @@
+/**
+ * @fileoverview 通用工具库：字符串、路径、日志、配置、模型选择等横切函数。
+ *
+ * 【模块路径】`src/utils/telemetry/instrumentation.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 import { DiagLogLevel, diag, trace } from '@opentelemetry/api'
 import { logs } from '@opentelemetry/api-logs'
 // OTLP/Prometheus exporters are dynamically imported inside the protocol
@@ -7,8 +16,8 @@ import {
   envDetector,
   hostDetector,
   osDetector,
-  resourceFromAttributes,
 } from '@opentelemetry/resources'
+import { resourceFromAttributes } from './resourceFromAttributesShim.js'
 import {
   BatchLogRecordProcessor,
   ConsoleLogRecordExporter,
@@ -402,7 +411,7 @@ async function initializeBetaTracing(
   // Initialize event logger
   const eventLogger = logs.getLogger(
     'com.anthropic.claude_code.events',
-    MACRO.VERSION,
+    '2.1.88',
   )
   setEventLogger(eventLogger)
 
@@ -472,7 +481,7 @@ export async function initializeTelemetry() {
   const platform = getPlatform()
   const baseAttributes: Record<string, string> = {
     [ATTR_SERVICE_NAME]: 'claude-code',
-    [ATTR_SERVICE_VERSION]: MACRO.VERSION,
+    [ATTR_SERVICE_VERSION]: '2.1.88',
   }
 
   // Add WSL-specific attributes if running on WSL
@@ -560,7 +569,7 @@ export async function initializeTelemetry() {
     }
     registerCleanup(shutdownTelemetry)
 
-    return meterProvider.getMeter('com.anthropic.claude_code', MACRO.VERSION)
+    return meterProvider.getMeter('com.anthropic.claude_code', '2.1.88')
   }
 
   const meterProvider = new MeterProvider({
@@ -601,7 +610,7 @@ export async function initializeTelemetry() {
       // Initialize event logger
       const eventLogger = logs.getLogger(
         'com.anthropic.claude_code.events',
-        MACRO.VERSION,
+        '2.1.88',
       )
       setEventLogger(eventLogger)
       logForDebugging('[3P telemetry] Event logger set successfully')
@@ -697,7 +706,7 @@ Current timeout: ${timeoutMs}ms
   // Always register shutdown (internal metrics are always enabled)
   registerCleanup(shutdownTelemetry)
 
-  return meterProvider.getMeter('com.anthropic.claude_code', MACRO.VERSION)
+  return meterProvider.getMeter('com.anthropic.claude_code', '2.1.88')
 }
 
 /**

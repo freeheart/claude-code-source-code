@@ -12,9 +12,51 @@
 ## 目录
 
 - [深度分析文档 (`docs/`)](#深度分析文档-docs) — 遥测、模型代号、卧底模式、远程控制、未来路线图
+- [工程向中文导读 (`docs/analysis`)](#工程向中文导读-docsanalysis) — 架构总览、源码注释策略、Node 构建与补丁说明
 - [缺失模块说明](#缺失模块说明108-个模块) — 108 个被 feature gate 移除的模块
 - [架构概览](#架构概览) — 入口 → 查询引擎 → 工具/服务/状态
 - [构建说明](#构建说明) — 为什么不能直接编译
+- [持续分析与备注计划](#持续分析与备注计划) — 文档、图示与构建说明的长期更新约定
+
+---
+
+## 持续分析与备注计划
+
+本仓库按 **可持续研读仓库** 维护：上游 npm 包迭代时，同步更新分析正文、`docs/analysis` 中的 **Mermaid** 图示、Node/esbuild 构建链与中文文件头注释（在合并成本可接受范围内）。
+
+| 方向 | 典型工作 |
+|------|-----------|
+| **版本叙事** | 根 README、`package.json` 与「缺失模块」表述对齐新版本解压树 |
+| **深度文** | `docs/zh`、`docs/en` 与 `src/` 行号/符号对照勘误 |
+| **可视化** | 在 [docs/analysis](docs/analysis/README.md) 用流程图、序列图降低阅读门槛（GitHub 原生渲染 Mermaid） |
+| **构建** | `build.mjs`、桩目录、`add-cn-fileoverview.mjs` 的 `FOLDER_DESC` |
+| **注释** | 批量 `@fileoverview` + 入口 `cli.tsx` / `main.tsx` 手工深化 |
+
+```mermaid
+flowchart TB
+  U[上游 npm 发版] --> R[修订分析与 README 声明]
+  R --> M[更新 docs/analysis 内 Mermaid]
+  R --> B[调整 Node 构建与 shim]
+  F[Issue / Discussion] --> R
+```
+
+**完整计划（维护闭环、文档分层图）：** [docs/analysis/持续分析与维护计划.md](docs/analysis/持续分析与维护计划.md)
+
+---
+
+## 工程向中文导读（`docs/analysis`）
+
+面向「想快速摸清目录、构建与补丁」的读者，与下方专题长文互补：
+
+| 文档 | 说明 |
+|------|------|
+| [分析目录索引](docs/analysis/README.md) | 本小节所有文档的导航 |
+| [项目分析总结](docs/analysis/项目分析总结.md) | 定位、启动链、`src/` 顶层职责、脚本表 |
+| [源码注释说明](docs/analysis/源码注释说明.md) | 中文 JSDoc 分层策略与 `add-cn-fileoverview.mjs` 用法 |
+| [从源码构建详解](docs/analysis/从源码构建详解.md) | `npm run build` / `build:full`、四阶段流程、`--version` 自检 |
+| [本仓库补丁与运行时差异](docs/analysis/本仓库补丁与运行时差异.md) | OTEL、`color-diff-napi`、自动桩等与上游差异 |
+| [GitHub 展示与传播建议](docs/analysis/GitHub-仓库展示与传播建议.md) | 合规前提下优化简介、Topics、README 结构（正当提升可见度） |
+| [持续分析与维护计划](docs/analysis/持续分析与维护计划.md) | 长期节奏、维护闭环与图示化导航 |
 
 ---
 

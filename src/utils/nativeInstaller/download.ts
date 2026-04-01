@@ -1,4 +1,13 @@
 /**
+ * @fileoverview 通用工具库：字符串、路径、日志、配置、模型选择等横切函数。
+ *
+ * 【模块路径】`src/utils/nativeInstaller/download.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Download functionality for native installer
  *
  * Handles downloading Claude binaries from various sources:
@@ -6,7 +15,7 @@
  * - GCS bucket
  */
 
-import { feature } from 'bun:bundle'
+import { feature } from '../stubs/bun-bundle.js'
 import axios from 'axios'
 import { createHash } from 'crypto'
 import { chmod, writeFile } from 'fs/promises'
@@ -35,7 +44,7 @@ export async function getLatestVersionFromArtifactory(
     'npm',
     [
       'view',
-      `${MACRO.NATIVE_PACKAGE_URL}@${tag}`,
+      `${'@anthropic-ai/claude-code'}@${tag}`,
       'version',
       '--prefer-online',
       '--registry',
@@ -65,7 +74,7 @@ export async function getLatestVersionFromArtifactory(
     source_npm: true,
   })
   logForDebugging(
-    `npm view ${MACRO.NATIVE_PACKAGE_URL}@${tag} version: ${stdout}`,
+    `npm view ${'@anthropic-ai/claude-code'}@${tag} version: ${stdout}`,
   )
   const latestVersion = stdout.trim()
   return latestVersion
@@ -159,7 +168,7 @@ export async function downloadVersionFromArtifactory(
 
   // Get the platform-specific package name
   const platform = getPlatform()
-  const platformPackageName = `${MACRO.NATIVE_PACKAGE_URL}-${platform}`
+  const platformPackageName = `${'@anthropic-ai/claude-code'}-${platform}`
 
   // Fetch integrity hash for the platform-specific package
   logForDebugging(
@@ -204,7 +213,7 @@ export async function downloadVersionFromArtifactory(
     name: 'claude-native-installer',
     version: '0.0.1',
     dependencies: {
-      [MACRO.NATIVE_PACKAGE_URL!]: version,
+      ['@anthropic-ai/claude-code'!]: version,
     },
   }
 
@@ -219,10 +228,10 @@ export async function downloadVersionFromArtifactory(
         name: 'claude-native-installer',
         version: '0.0.1',
         dependencies: {
-          [MACRO.NATIVE_PACKAGE_URL!]: version,
+          ['@anthropic-ai/claude-code'!]: version,
         },
       },
-      [`node_modules/${MACRO.NATIVE_PACKAGE_URL}`]: {
+      [`node_modules/${'@anthropic-ai/claude-code'}`]: {
         version: version,
         optionalDependencies: {
           [platformPackageName]: version,
@@ -264,7 +273,7 @@ export async function downloadVersionFromArtifactory(
   }
 
   logForDebugging(
-    `Successfully downloaded and verified ${MACRO.NATIVE_PACKAGE_URL}@${version}`,
+    `Successfully downloaded and verified ${'@anthropic-ai/claude-code'}@${version}`,
   )
 }
 

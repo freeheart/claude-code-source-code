@@ -1,3 +1,12 @@
+/**
+ * @fileoverview 本地服务端：MCP、子进程协议或本地 RPC 等。
+ *
+ * 【模块路径】`src/server/types.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 import type { ChildProcess } from 'child_process'
 import { z } from 'zod/v4'
 import { lazySchema } from '../utils/lazySchema.js'

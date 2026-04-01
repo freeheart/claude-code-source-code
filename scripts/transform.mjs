@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 /**
- * build.mjs — Build Claude Code from source using esbuild
+ * @fileoverview **备选构建脚本**：复制到 `build-src/` 后，仅替换 `bun:bundle` 引用，并在 `entry.ts` 里注入全局 `MACRO` 再交给 esbuild。
  *
- * Strategy:
- *   1. Copy src/ → build-src/ (working copy)
- *   2. Transform all `from 'bun:bundle'` imports → `from './stubs/bun-bundle'`
- *   3. Inject MACRO globals via esbuild --define (replaces MACRO.X at compile time)
- *   4. Bundle with esbuild into a single cli.js
+ * 【与 `build.mjs` 差异】本脚本 **不把** `feature('X')` 一律替换为 `false`，也 **不** 做多轮缺失模块打桩；
+ * 更贴近「最小改动 + 全局 MACRO」思路，但在复杂上游代码上更容易编译失败。
+ *
+ * 【流程】复制 `src/` 与 `stubs/` → 改写 import → 写 `entry.ts`（`globalThis.MACRO = …`）→ 单次 esbuild。
+ *
+ * 【用法】`node scripts/transform.mjs` 可选 `--minify`
+ *
+ * @license MIT
+ * @copyright 中文注释补充：Jinzhu.Zhang 张金柱（网名：freeheart1977）星光
  */
 
 import { readdir, readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises'
@@ -34,6 +38,11 @@ console.log('✅ Copied source to build-src/')
 
 // ── Step 2: Transform imports ──────────────────────────────────────────────
 
+/**
+ * 递归产出 `build-src` 内所有 `.ts` / `.tsx` 文件路径。
+ * @param {string} dir 目录
+ * @yields {string}
+ */
 async function* walkFiles(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name)

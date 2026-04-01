@@ -1,3 +1,12 @@
+/**
+ * @fileoverview Buddy 相关交互与状态（产品内伙伴式体验）。
+ *
+ * 【模块路径】`src/buddy/types.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 export const RARITIES = [
   'common',
   'uncommon',

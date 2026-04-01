@@ -1,3 +1,12 @@
+/**
+ * @fileoverview 配置与本地数据的版本迁移脚本。
+ *
+ * 【模块路径】`src/migrations/migrateAutoUpdatesToSettings.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 import { logEvent } from 'src/services/analytics/index.js'
 import { getGlobalConfig, saveGlobalConfig } from '../utils/config.js'
 import { logError } from '../utils/log.js'

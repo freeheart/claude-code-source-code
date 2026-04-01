@@ -1,10 +1,29 @@
-import { feature } from 'bun:bundle';
+/**
+ * @fileoverview Claude Code **CLI 进程最外层入口**（`node dist/cli.js` / Bun 打包后的等价入口）。
+ *
+ * 【职责】
+ * - 在加载完整 Commander/Ink 主程序之前，根据 `process.argv` 走多条 **快路径**，降低冷启动成本。
+ * - 对 `--version` 仅依赖 **构建期写入的版本字符串**（无需再加载重模块）。
+ * - 对其余路径先拉取 `startupProfiler` 再打点，便于性能剖面。
+ * - 通过 `feature('…')`（Bun `bun:bundle`）做 **编译期特性裁剪**；开源重建时通常被替换为常量或剔除死代码。
+ *
+ * 【主要快路径（顺序敏感）】
+ * 系统提示转储、Chrome/MCP、Computer-Use MCP、daemon worker、Remote Control/Bridge、
+ * 后台会话（ps/logs/attach/kill/--bg）、模板任务、environment-runner、self-hosted-runner、
+ * tmux+worktree，最后回落到 `../main.js` 的完整 CLI。
+ *
+ * 【模块路径】`src/entrypoints/cli.tsx`
+ *
+ * 【说明】中文注释仅供阅读；行为以源码为准。`MACRO`、`feature()` 在非 Bun 构建中可能已被脚本改写。
+ */
 
-// Bugfix for corepack auto-pinning, which adds yarnpkg to peoples' package.jsons
+import { feature } from '../stubs/bun-bundle.js';
+
+/** 规避 corepack 自动 pin 行为向用户 `package.json` 写入 `yarnpkg` 的问题。 */
 // eslint-disable-next-line custom-rules/no-top-level-side-effects
 process.env.COREPACK_ENABLE_AUTO_PIN = '0';
 
-// Set max heap size for child processes in CCR environments (containers have 16GB)
+/** 远程 CCR 容器环境为子进程预留更大 V8 老生代，避免默认堆上限过低。 */
 // eslint-disable-next-line custom-rules/no-top-level-side-effects, custom-rules/no-process-env-top-level, custom-rules/safe-env-boolean-check
 if (process.env.CLAUDE_CODE_REMOTE === 'true') {
   // eslint-disable-next-line custom-rules/no-top-level-side-effects, custom-rules/no-process-env-top-level
@@ -13,10 +32,11 @@ if (process.env.CLAUDE_CODE_REMOTE === 'true') {
   process.env.NODE_OPTIONS = existing ? `${existing} --max-old-space-size=8192` : '--max-old-space-size=8192';
 }
 
-// Harness-science L0 ablation baseline. Inlined here (not init.ts) because
-// BashTool/AgentTool/PowerShellTool capture DISABLE_BACKGROUND_TASKS into
-// module-level consts at import time — init() runs too late. feature() gate
-// DCEs this entire block from external builds.
+/**
+ * L0 消融基线：必须在模块顶层设置环境变量（不可放到 `init()`），
+ * 因为 BashTool/AgentTool/PowerShellTool 在 import 时就把 `DISABLE_BACKGROUND_TASKS` 等读入模块级常量。
+ * `feature('ABLATION_BASELINE')` 为 false 时整段可被构建期剔除。
+ */
 // eslint-disable-next-line custom-rules/no-top-level-side-effects, custom-rules/no-process-env-top-level
 if (feature('ABLATION_BASELINE') && process.env.CLAUDE_CODE_ABLATION_BASELINE) {
   for (const k of ['CLAUDE_CODE_SIMPLE', 'CLAUDE_CODE_DISABLE_THINKING', 'DISABLE_INTERLEAVED_THINKING', 'DISABLE_COMPACT', 'DISABLE_AUTO_COMPACT', 'CLAUDE_CODE_DISABLE_AUTO_MEMORY', 'CLAUDE_CODE_DISABLE_BACKGROUND_TASKS']) {
@@ -26,9 +46,9 @@ if (feature('ABLATION_BASELINE') && process.env.CLAUDE_CODE_ABLATION_BASELINE) {
 }
 
 /**
- * Bootstrap entrypoint - checks for special flags before loading the full CLI.
- * All imports are dynamic to minimize module evaluation for fast paths.
- * Fast-path for --version has zero imports beyond this file.
+ * 解析命令行并分发到各子系统；仅在需要时 `import()` 具体模块，保证快路径尽可能轻量。
+ *
+ * @returns {Promise<void>} 正常结束时 resolve；致命错误由各分支内的 `exitWithError` 等处理。
  */
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
@@ -37,7 +57,7 @@ async function main(): Promise<void> {
   if (args.length === 1 && (args[0] === '--version' || args[0] === '-v' || args[0] === '-V')) {
     // MACRO.VERSION is inlined at build time
     // biome-ignore lint/suspicious/noConsole:: intentional console output
-    console.log(`${MACRO.VERSION} (Claude Code)`);
+    console.log(`${'2.1.88'} (Claude Code)`);
     return;
   }
 

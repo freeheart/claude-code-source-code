@@ -1,4 +1,13 @@
 /**
+ * @fileoverview 内存目录/记忆存储布局与访问（memdir 抽象）。
+ *
+ * 【模块路径】`src/memdir/memoryAge.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Days elapsed since mtime.  Floor-rounded — 0 for today, 1 for
  * yesterday, 2+ for older.  Negative inputs (future mtime, clock skew)
  * clamp to 0.

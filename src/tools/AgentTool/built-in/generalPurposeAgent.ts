@@ -1,3 +1,12 @@
+/**
+ * @fileoverview LLM 可调用工具：Bash、Edit、Glob 等具体 tool 实现。
+ *
+ * 【模块路径】`src/tools/AgentTool/built-in/generalPurposeAgent.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 import type { BuiltInAgentDefinition } from '../loadAgentsDir.js'
 
 const SHARED_PREFIX = `You are an agent for Claude Code, Anthropic's official CLI for Claude. Given the user's message, you should use the tools available to complete the task. Complete the task fully—don't gold-plate, but don't leave it half-done.`

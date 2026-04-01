@@ -1,3 +1,12 @@
+/**
+ * @fileoverview LLM 可调用工具：Bash、Edit、Glob 等具体 tool 实现。
+ *
+ * 【模块路径】`src/tools/FileWriteTool/prompt.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 import { FILE_READ_TOOL_NAME } from '../FileReadTool/prompt.js'
 
 export const FILE_WRITE_TOOL_NAME = 'Write'

@@ -1,4 +1,13 @@
-import { feature } from 'bun:bundle';
+/**
+ * @fileoverview LLM 可调用工具：Bash、Edit、Glob 等具体 tool 实现。
+ *
+ * 【模块路径】`src/tools/PowerShellTool/PowerShellTool.tsx`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+import { feature } from '../stubs/bun-bundle.js';
 import type { ToolResultBlockParam } from '@anthropic-ai/sdk/resources/index.mjs';
 import { copyFile, stat as fsStat, truncate as fsTruncate, link } from 'fs/promises';
 import * as React from 'react';

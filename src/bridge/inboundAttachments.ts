@@ -1,4 +1,13 @@
 /**
+ * @fileoverview 桥接 / Remote Control：本地作为被控端与远端协同。
+ *
+ * 【模块路径】`src/bridge/inboundAttachments.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
+/**
  * Resolve file_uuid attachments on inbound bridge user messages.
  *
  * Web composer uploads via cookie-authed /api/{org}/upload, sends file_uuid

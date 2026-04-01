@@ -1,3 +1,12 @@
+/**
+ * @fileoverview 可执行入口：进程最外层，负责快路径与动态加载。
+ *
+ * 【模块路径】`src/entrypoints/init.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 import { profileCheckpoint } from '../utils/startupProfiler.js'
 import '../bootstrap/state.js'
 import '../utils/config.js'

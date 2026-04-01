@@ -1,3 +1,12 @@
+/**
+ * @fileoverview 通用工具库：字符串、路径、日志、配置、模型选择等横切函数。
+ *
+ * 【模块路径】`src/utils/doctorDiagnostic.ts`
+ *
+ * 【说明】本段为中文阅读辅助，不改变行为。上游构建使用 Bun 的 `feature()`、`MACRO` 等；
+ * 在本仓库的 Node/esbuild 流程中可能被替换、剔除或打桩，以实际构建脚本为准。
+ */
+
 import { execa } from 'execa'
 import { readFile, realpath } from 'fs/promises'
 import { homedir } from 'os'
@@ -217,7 +226,7 @@ async function detectMultipleInstallations(): Promise<
   // Check for global npm installation
   const packagesToCheck = ['@anthropic-ai/claude-code']
   if (MACRO.PACKAGE_URL && MACRO.PACKAGE_URL !== '@anthropic-ai/claude-code') {
-    packagesToCheck.push(MACRO.PACKAGE_URL)
+    packagesToCheck.push('@anthropic-ai/claude-code')
   }
   const npmResult = await execFileNoThrow('npm', [
     '-g',
@@ -541,7 +550,7 @@ export async function getDoctorDiagnostic(): Promise<DiagnosticInfo> {
           MACRO.PACKAGE_URL &&
           MACRO.PACKAGE_URL !== '@anthropic-ai/claude-code'
         ) {
-          uninstallCmd += ` && npm -g uninstall ${MACRO.PACKAGE_URL}`
+          uninstallCmd += ` && npm -g uninstall ${'@anthropic-ai/claude-code'}`
         }
         warnings.push({
           issue: `Leftover npm global installation at ${install.path}`,
